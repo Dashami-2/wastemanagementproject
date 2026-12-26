@@ -1,0 +1,37 @@
+CREATE TABLE operators (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE collectors (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE waste_bins (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  bin_code VARCHAR(32) NOT NULL UNIQUE,
+  location VARCHAR(160) NOT NULL,
+  category VARCHAR(30) NOT NULL,
+  capacity_litres INT NOT NULL,
+  fill_percent DECIMAL(5,2) NOT NULL DEFAULT 0,
+  last_emptied_at TIMESTAMP NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE collections (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  bin_id BIGINT NOT NULL,
+  collector_id BIGINT NULL,
+  recorded_by BIGINT NULL,
+  collected_at TIMESTAMP NOT NULL,
+  weight_kg DECIMAL(10,2) NULL,
+  FOREIGN KEY (bin_id) REFERENCES waste_bins(id),
+  FOREIGN KEY (collector_id) REFERENCES collectors(id),
+  FOREIGN KEY (recorded_by) REFERENCES operators(id)
+);
